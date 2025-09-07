@@ -1,0 +1,33 @@
+# Biner dan hasil build
+/bin/
+/build/
+/out/
+
+# File executable
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Direktori vendor (kalau pakai vendoring)
+vendor/
+
+# File konfigurasi environment (sensitif)
+/.env
+
+# File cache dan log
+*.log
+*.tmp
+*.temp
+
+# File IDE/editor (VSCode, GoLand, dll)
+.vscode/
+.idea/
+*.iml
+
+# File testing coverage
+coverage.out
+
+# File hasil mod cache (tidak perlu di-commit)
+/go.sum

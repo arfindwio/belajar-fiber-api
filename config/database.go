@@ -39,3 +39,5 @@ func ConnectDB() {
     DB = database
     fmt.Println("Database connected")
 }
+
+

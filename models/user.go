@@ -3,21 +3,9 @@ package models
 import "gorm.io/gorm"
 
 type User struct {
-    gorm.Model
-    Name string `json:"name"`
-}
-
-func MigrateUsers() {
-    config.DB.AutoMigrate(&User{})
-}
-
-func CreateUser(user *User) error {
-    result := config.DB.Create(user)
-    return result.Error
-}
-
-func GetAllUsers() ([]User, error) {
-    var users []User
-    result := config.DB.Find(&users)
-    return users, result.Error
+	gorm.Model
+	Name     string `gorm:"type:varchar(100)"`
+	Email    string `gorm:"uniqueIndex;type:varchar(100)"`
+	Password string `gorm:"type:varchar(255)"`
+	Address  string `gorm:"type:text"`
 }

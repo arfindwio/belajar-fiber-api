@@ -1,10 +1,11 @@
 package main
 
 import (
-    "github.com/gofiber/fiber/v2"
     "belajar-fiber-api/config"
-    "belajar-fiber-api/routes"
     "belajar-fiber-api/models"
+    "belajar-fiber-api/routes"
+
+    "github.com/gofiber/fiber/v2"
 )
 
 func main() {
@@ -15,5 +16,5 @@ func main() {
 
     routes.SetupRoutes(app)
 
-    app.Listen(":3000")
+    app.Listen(":8000")
 }

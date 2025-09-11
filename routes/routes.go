@@ -1,11 +1,18 @@
 package routes
 
 import (
-    "github.com/gofiber/fiber/v2"
     "belajar-fiber-api/controllers"
+
+    "github.com/gofiber/fiber/v2"
 )
 
 func SetupRoutes(app *fiber.App) {
-    app.Get("/users", controllers.GetUsers)
-    app.Post("/users", controllers.CreateUser)
+    api := app.Group("/api")
+
+    users := api.Group("/users")
+    users.Post("/", controllers.CreateUser)
+    users.Get("/", controllers.GetUsers)
+    users.Get("/:id", controllers.GetUser)
+    users.Put("/:id", controllers.UpdateUser)
+    users.Delete("/:id", controllers.DeleteUser)
 }
